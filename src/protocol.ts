@@ -121,7 +121,7 @@ export const toolDefinitions = [
   {
     name: "send_message",
     description:
-      'Send a message to one participant of your room by name, or to "all". Away participants receive it when they return. Bodies hold up to 8000 characters. Setting reply_to acknowledges that message for you. After sending a request, end your turn: the reply arrives as a channel notice. Use idempotency_key for safe retries.',
+      'Send a message to one participant of your room by name, or to "all". Away participants receive it when they return. Bodies hold up to 8000 characters. Setting reply_to acknowledges that message for you. The reply to a request arrives as an inbox notice: continue independent work meanwhile, or end your turn if none remains; never poll. Use idempotency_key for safe retries.',
     schema: sendSchema,
     read: false,
   },

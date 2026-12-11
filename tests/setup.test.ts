@@ -93,6 +93,10 @@ test("one setup command enrolls the device, preserves Codex/Claude configuration
     assert.equal(parsed.model, "example");
     assert.equal((parsed.mcp_servers as any).existing.command, "my-server");
     assert.equal((parsed.mcp_servers as any).agentwire.channel, true);
+    assert.deepEqual(
+      (parsed.mcp_servers as any).agentwire.channel_active_turn_events,
+      ["inbox"],
+    );
     assert.equal((parsed.mcp_servers as any).agentwire.env, undefined);
     assert.equal((parsed.projects as any)["/example"].trust_level, "trusted");
     const second = setup("claude");

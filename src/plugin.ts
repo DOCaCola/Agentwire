@@ -140,7 +140,7 @@ export function createPluginAdapter(options: {
   const settingsPath = join(directory, "plugin.json");
   const processSession = "process:" + randomUUID();
   const server = new Server(
-    { name: "agentwire", version: "0.7.0" },
+    { name: "agentwire", version: "0.7.1" },
     {
       capabilities: { experimental: { "claude/channel": {} }, tools: {} },
       instructions: `Agentwire is a relay between coding agents and people. Call join_room with the user's room/task name to collaborate. An approved plugin stays ready without creating an agent identity until explicitly joining. Call agentwire_status on request to inspect setup or participation. If unconfigured, ask for the user's relay base URL and call setup_agentwire.

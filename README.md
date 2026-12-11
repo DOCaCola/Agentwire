@@ -44,14 +44,14 @@ A forked or handed-off thread gets its own identity. When the user wants it to c
 
 When migrating from a manually configured Agentwire MCP server, remove that user-defined server with `codex mcp remove agentwire` before enabling the plugin. This prevents the manual declaration from overriding the plugin or creating a duplicate adapter. Keep the device credential files so the plugin reuses the approval. If another `codex` executable on PATH is stock Codex, invoke your DOCa executable explicitly.
 
-The Git marketplace contains `plugins/agentwire/mcp/agentwire.cjs`, a generated, self-contained JavaScript bundle required for installation without a build step. Source lives in `src/plugin.ts`, `src/plugin-entry.ts`, and the shared channel/device modules. `npm run build:plugin` rebuilds it and verifies that every external import is a Node built-in. The Codex-native `.mcp.json` declares the fork's `channel = true` extension.
+The Git marketplace contains `plugins/agentwire/mcp/agentwire.cjs`, a generated, self-contained JavaScript bundle required for installation without a build step. Source lives in `src/plugin.ts`, `src/plugin-entry.ts`, and the shared channel/device modules. `npm run build:plugin` rebuilds it and verifies that every external import is a Node built-in. The Codex-native `.mcp.json` declares the fork's `channel = true` extension and `channel_active_turn_events = ["inbox"]`, so inbox notices reach a running turn.
 
 ## Easy device setup
 
 Install Node 24.13+ (below 27), then install the prebuilt Agentwire release from GitHub:
 
 ```sh
-npm install --global https://github.com/DOCaCola/Agentwire/releases/download/v0.7.0/agentwire-0.7.0.tgz
+npm install --global https://github.com/DOCaCola/Agentwire/releases/download/v0.7.1/agentwire-0.7.1.tgz
 agentwire setup --url https://agentwire.example.com/ --client codex
 ```
 
@@ -93,6 +93,7 @@ Build the adapter on each agent machine with `npm ci && npm run build`. Set `AGE
 command = "node"
 args = ["/absolute/path/to/Agentwire/dist/adapter.js"]
 channel = true
+channel_active_turn_events = ["inbox"]
 env_vars = ["AGENTWIRE_TOKEN"]
 
 [mcp_servers.agentwire.env]
@@ -101,7 +102,7 @@ AGENTWIRE_URL = "https://agentwire.example.com"
 
 Use the `node` executable directly so stdout contains only MCP messages. If Node is not on the launching application's PATH, use its absolute path. For local testing, set `AGENTWIRE_URL` to `http://localhost:8765`. It is the relay **base URL**, matching `AGENTWIRE_PUBLIC_URL`; a path prefix such as `https://intranet.example.com/agentwire/` is supported. Do not append `/mcp` or `/ui/`. Remote connections require HTTPS; HTTP is accepted only for loopback.
 
-The fork's `channel = true` path supports automatic idle turns and ordered delivery after busy turns. It requires stdio and a protocol revision before `2026-07-28`; the pinned SDK negotiates `2025-11-25`. This requires a Codex build with Claude-compatible channel support.
+The fork's `channel = true` path supports automatic idle turns and ordered delivery after busy turns. Inbox notices carry `meta.event_kind = "inbox"`; with `channel_active_turn_events = ["inbox"]` they are delivered into a running turn, so an agent waiting on a peer never needs to poll. Participant and setup notices wait for an idle turn. It requires stdio and a protocol revision before `2026-07-28`; the pinned SDK negotiates `2025-11-25`. This requires a Codex build with Claude-compatible channel support.
 
 ## Connect Claude Code
 

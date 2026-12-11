@@ -212,7 +212,10 @@ test(
         })
       ).json();
       await until(() =>
-        a!.notices.some((notice) => notice.meta.pending === "1"),
+        a!.notices.some(
+          (notice) =>
+            notice.meta.pending === "1" && notice.meta.event_kind === "inbox",
+        ),
       );
       assert.equal(
         f.requests.filter((request) =>

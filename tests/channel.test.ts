@@ -124,7 +124,7 @@ test("actual stdio adapter declares Claude channel capability, pushes compact no
     const notice = a.notifications[0]!;
     assert.ok(Buffer.byteLength(JSON.stringify(notice)) < 1000);
     assert.ok(!JSON.stringify(notice).includes(secret));
-    assert.deepEqual(notice.meta, { pending: "1" });
+    assert.deepEqual(notice.meta, { event_kind: "inbox", pending: "1" });
     assert.equal(f.store.pending("bob"), 1);
     const inbox = toolData(
       await a.client.callTool({ name: "read_inbox", arguments: {} }),
@@ -206,7 +206,10 @@ test("startup backlog is coalesced and acknowledgment progresses pages without o
       f.store.send(actor, { to: "bob", body: `Offline ${id}` });
     a = await adapter(f.url, bob);
     await until(() => a!.notifications.length === 1);
-    assert.deepEqual(a.notifications[0]!.meta, { pending: "25" });
+    assert.deepEqual(a.notifications[0]!.meta, {
+      event_kind: "inbox",
+      pending: "25",
+    });
     let lastIds: number[] = [];
     for (let batch = 0; batch < 7; batch++) {
       const inbox = toolData(

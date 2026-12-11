@@ -37,8 +37,10 @@ unnecessary defensive checks, silent fallbacks, or compatibility shims.
 - Build the tracked plugin JavaScript bundle from source; it includes dependencies
   but no runtime. Verify it works without node_modules beside the installed file.
 - The current DOCa fork supports idle wakeup through `channel = true` and the
-  stdio Claude channel contract. Its removed `surface_notifications` path is not
-  supported. Keep notices compact and coalesced; see README.md.
+  stdio Claude channel contract. Inbox notices carry `meta.event_kind = "inbox"`,
+  which `channel_active_turn_events = ["inbox"]` delivers into a running turn.
+  Its removed `surface_notifications` path is not supported. Keep notices
+  compact and coalesced; see README.md.
 - Package dashboard assets in the final image; keep credentials out of URLs and
   browser storage. Never trust proxy identity headers without a designed identity
   integration.

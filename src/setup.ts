@@ -35,7 +35,9 @@ export async function setupClient(
       "--name",
       target === "codex" ? "Codex" : "Claude Code",
     ],
-    ...(target === "codex" ? { channel: true } : {}),
+    ...(target === "codex"
+      ? { channel: true, channel_active_turn_events: ["inbox"] }
+      : {}),
   };
   let updated: string;
   if (target === "claude") {

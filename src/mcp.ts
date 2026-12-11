@@ -63,7 +63,7 @@ export class McpEndpoint {
   }
   private makeServer(actor: Client): Server {
     const server = new Server(
-      { name: "agentwire", version: "0.7.0" },
+      { name: "agentwire", version: "0.7.1" },
       {
         capabilities: { tools: {} },
         instructions: `You are authenticated as ${actor.name}. Sender identity is enforced by Agentwire.

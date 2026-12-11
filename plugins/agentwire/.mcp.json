@@ -4,7 +4,8 @@
       "command": "node",
       "args": ["./mcp/agentwire.cjs"],
       "cwd": ".",
-      "channel": true
+      "channel": true,
+      "channel_active_turn_events": ["inbox"]
     }
   }
 }
